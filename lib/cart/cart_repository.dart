@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../activities/activity.dart';
+import '../activities/activity_repository.dart';
 
 enum CartAddResult { added, alreadyPresent }
 
@@ -64,7 +65,7 @@ class FirestoreCartRepository implements CartRepository {
           return CartEntry(
             activityId: item.id,
             activity: document.exists
-                ? Activity.fromMap(item.id, document.data()!)
+                ? tryParseActivity(item.id, document.data()!)
                 : null,
           );
         }),
